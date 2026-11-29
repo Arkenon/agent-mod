@@ -4,7 +4,7 @@ Tags: ai, agent, chatbot, assistant, abilities
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ AgentMod is an **AI Agent Platform** built natively for WordPress. Unlike standa
 
 Instead of writing custom integration code (glue-code) for external services, AgentMod creates an **Ability Economy**: it reads abilities exposed by plugins like WooCommerce (`create_order`), Core (`get_site_info`), or Native Custom Fields (`create_post_type`) directly from the WordPress Core Registry and makes them available to AI agents — turning your site into an autonomous operating platform.
 
-[youtube https://www.youtube.com/watch?v=-pPoKW0u33g]
+[youtube https://www.youtube.com/watch?v=zTKy_T0Ilak]
 
 = Key Features (Free Version) =
 
@@ -122,6 +122,9 @@ Under the AgentMod menu in your WordPress admin, there is a dedicated **Abilitie
 If you ask the agent to create a post, it will show you a confirmation modal summarizing the action before anything is written to the database. You must explicitly approve the action for it to proceed.
 
 == Changelog ==
+= 1.3.9 =
+* Fixed: The demo video on the plugin page was broken and has been replaced with a working one.
+
 = 1.3.8 =
 * Fixed: OpenAI-compatible gateways (custom base URLs, proxies, self-hosted gateways) that answer in streaming format (`data: {...}` lines ending with `data: [DONE]`) even when no stream was requested failed with a JSON parse error. Requests to a `/chat/completions` endpoint now ask for a non-streamed answer explicitly when the request does not say otherwise, and a streamed answer that arrives anyway is reassembled into a normal one: text, reasoning, tool calls, finish reason and token usage are kept, and a JSON answer followed by a trailing `data: [DONE]` is cut at that marker. Regular JSON answers and other providers are not touched.
 
