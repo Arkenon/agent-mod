@@ -592,15 +592,15 @@ class TermMetaService implements BaseMetaServiceInterface, TermMetaServiceInterf
 	{
 		foreach ($fields as $field) {
 
-			$meta_key = $field['name'];
-			$field_type = $field['fieldType'];
+			$meta_key = $field['name'] ?? '';
+			$field_type = $field['fieldType'] ?? '';
 
 			if (empty($meta_key) || ! is_string($meta_key)) {
 				continue;
 			}
 
 			if ($field_type === 'section' || $field_type === 'meta_box') {
-				return;
+				continue;
 			}
 
 			// Resolve the type the field actually stores (repeater/file fields are arrays,
@@ -801,16 +801,11 @@ class TermMetaService implements BaseMetaServiceInterface, TermMetaServiceInterf
 				$section_header = '<span class="dashicons dashicons-' . esc_attr($section_icon) . '"></span> <span class="native-custom-fields-meta-th-header">' . esc_html($section_title) . '</span>';
 			}
 
-			$html = '<tr class="form-field term-meta-wrap term-meta-section-wrap">';
-			$html .= '<th scope="row">%s</th>';
-			$html .= '<td>';
-			$html .= '<div class="native-custom-fields-term-meta-wrapper" data-fields="%s" data-values="%s"></div>';
-			$html .= '%s';
-			$html .= '</td>';
-			$html .= '</tr>';
-
-			echo sprintf(
-				wp_kses_post($html),
+			// Every value is escaped before it is placed into the markup. The template must not be passed
+			// through wp_kses() before it is filled: since WordPress 7.2 kses does not keep the attribute
+			// order, so the placeholders could end up in the wrong attributes.
+			printf(
+				'<tr class="form-field term-meta-wrap term-meta-section-wrap"><th scope="row">%1$s</th><td><div class="native-custom-fields-term-meta-wrapper" data-fields="%2$s" data-values="%3$s"></div>%4$s</td></tr>',
 				$section_header, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $section_header is already escaped via esc_html() and esc_attr() above.
 				esc_attr(wp_json_encode($fields)),
 				esc_attr(wp_json_encode($field_values)),

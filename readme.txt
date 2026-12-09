@@ -2,9 +2,9 @@
 Contributors: arkenon
 Tags: ai, agent, chatbot, assistant, abilities
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.9
+Stable tag: 1.3.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,11 @@ Under the AgentMod menu in your WordPress admin, there is a dedicated **Abilitie
 If you ask the agent to create a post, it will show you a confirmation modal summarizing the action before anything is written to the database. You must explicitly approve the action for it to proceed.
 
 == Changelog ==
+= 1.3.10 =
+* Updated: Tested up to WordPress 7.2.
+* Fixed: On WordPress 7.2 the settings and agent screens built with Native Custom Fields did not show their fields ("Error initializing fields" in the console). The bundled Native Custom Fields library is updated to 1.4.8.
+* Updated: The workarounds for the AI Provider for Anthropic connector are turned off, since the connector fixes them itself from version 1.0.6. Keep that plugin up to date.
+
 = 1.3.9 =
 * Fixed: The demo video on the plugin page was broken and has been replaced with a working one.
 

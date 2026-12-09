@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cd8dbe5c53dc531f62f616bdab4a5f23",
+    "content-hash": "e43e3b6f9d3fa78d1db9f62d869710e0",
     "packages": [
         {
             "name": "laravel/serializable-closure",
@@ -69,16 +69,16 @@
         },
         {
             "name": "native-custom-fields/native-custom-fields",
-            "version": "v1.4.6",
+            "version": "v1.4.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Arkenon/native-custom-fields.git",
-                "reference": "d9268057cf9b8981da252a8df5633944599c740e"
+                "reference": "ef2cb761bb9df5a4da69e48c8436d540b122f348"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Arkenon/native-custom-fields/zipball/d9268057cf9b8981da252a8df5633944599c740e",
-                "reference": "d9268057cf9b8981da252a8df5633944599c740e",
+                "url": "https://api.github.com/repos/Arkenon/native-custom-fields/zipball/ef2cb761bb9df5a4da69e48c8436d540b122f348",
+                "reference": "ef2cb761bb9df5a4da69e48c8436d540b122f348",
                 "shasum": ""
             },
             "require": {
@@ -116,7 +116,7 @@
                 "issues": "https://github.com/arkenon/native-custom-fields/issues",
                 "source": "https://github.com/arkenon/native-custom-fields"
             },
-            "time": "2026-10-23T10:18:11+00:00"
+            "time": "2026-12-09T07:08:36+00:00"
         },
         {
             "name": "php-di/invoker",

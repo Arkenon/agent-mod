@@ -244,16 +244,11 @@ class UserMetaService implements BaseMetaServiceInterface, UserMetaServiceInterf
 				$section_header = '<span class="dashicons dashicons-' . esc_attr($section_icon) . '"></span> ' . '<span class="native-custom-fields-meta-th-header">' . $section_header . '</span>';
 			}
 
-			$html = '<tr class="form-field user-meta-wrap user-meta-section-wrap">';
-			$html .= '<th scope="row">%s</th>';
-			$html .= '<td>';
-			$html .= '<div class="native-custom-fields-user-meta-wrapper" data-fields="%s" data-values="%s"></div>';
-			$html .= '%s';
-			$html .= '</td>';
-			$html .= '</tr>';
-
-			echo sprintf(
-				wp_kses_post($html),
+			// Every value is escaped before it is placed into the markup. The template must not be passed
+			// through wp_kses() before it is filled: since WordPress 7.2 kses does not keep the attribute
+			// order, so the placeholders could end up in the wrong attributes.
+			printf(
+				'<tr class="form-field user-meta-wrap user-meta-section-wrap"><th scope="row">%1$s</th><td><div class="native-custom-fields-user-meta-wrapper" data-fields="%2$s" data-values="%3$s"></div>%4$s</td></tr>',
 				$section_header, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $section_header is already escaped via esc_html() and esc_attr() above.
 				esc_attr(wp_json_encode($fields)),
 				esc_attr(wp_json_encode($field_values)),

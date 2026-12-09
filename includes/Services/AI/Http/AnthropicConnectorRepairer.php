@@ -118,10 +118,15 @@ class AnthropicConnectorRepairer implements ProviderToolCallRepairerInterface
      * Set to false to disable the whole class (register() becomes a no-op) once
      * the upstream connector ships the fixes this class mirrors.
      *
+     * Off: every repair here is fixed upstream in AI Provider for Anthropic
+     * 1.0.5 (#31 thinking signature, #32 pause_turn and text-block merge) and
+     * 1.0.6 (#43 top-level combiner flattening, #55 model-based max_tokens).
+     * Older connector versions need the repairs again.
+     *
      * @var bool
      * @since 1.1.0
      */
-    private const ENABLED = true;
+    private const ENABLED = false;
 
     /**
      * Maximum number of pause_turn continuations for a single turn.
