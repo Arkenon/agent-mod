@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 /**
- * Plugin Name:       AgentMod
- * Description:       AgentMod empowers your site with intelligent AI agents to automate content creation, customer support, and data management, making your WordPress site smarter and more efficient.
+ * Plugin Name:       AgentMod – AI Agent, Chatbot & MCP Server for WordPress
+ * Description:       Connect Claude, Cursor or any MCP app to your site, or chat with an AI agent in wp-admin. Writes drafts for review; you decide what AI may do.
  * Plugin URI:        https://agentmodwp.com 
  * Requires at least: 7.0
  * Requires PHP:      7.4
- * Version:           1.3.10
+ * Version:           1.4.0
  * Author:            Kadim Gültekin
  * Author URI:        https://profiles.wordpress.org/arkenon/
  * License:           GPL-2.0-or-later

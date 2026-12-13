@@ -19,10 +19,22 @@ use AgentMod\Services\FindAbilitiesAbilityService;
 use AgentMod\Common\DI;
 use AgentMod\Presentation\ControllerInit;
 use AgentMod\Services\LibraryService;
+use AgentMod\Services\Mcp\McpAbilityPolicyService;
+use AgentMod\Services\Mcp\McpBootstrap;
+use AgentMod\Services\Mcp\McpServerService;
 use AgentMod\Services\NavigationAbilityService;
 use AgentMod\Services\SettingsService;
 use AgentMod\Services\SiteManagementAbilityService;
 use AgentMod\Services\TaxonomyAbilityService;
+use AgentMod\Services\AppearanceAbilityService;
+use AgentMod\Services\BlockEditAbilityService;
+use AgentMod\Services\ClassicMenuAbilityService;
+use AgentMod\Services\CommentAbilityService;
+use AgentMod\Services\MediaAbilityService;
+use AgentMod\Services\MetaAbilityService;
+use AgentMod\Services\PostLifecycleAbilityService;
+use AgentMod\Services\SiteHealthAbilityService;
+use AgentMod\Services\WidgetAbilityService;
 
 defined('ABSPATH') || exit;
 
@@ -39,11 +51,23 @@ final class App
 		SiteManagementAbilityService::class,
 		TaxonomyAbilityService::class,
 		NavigationAbilityService::class,
+		MediaAbilityService::class,
+		CommentAbilityService::class,
+		PostLifecycleAbilityService::class,
+		BlockEditAbilityService::class,
+		ClassicMenuAbilityService::class,
+		WidgetAbilityService::class,
+		AppearanceAbilityService::class,
+		SiteHealthAbilityService::class,
+		MetaAbilityService::class,
 		AskUserAbilityService::class,
 		FindAbilitiesAbilityService::class,
 		AgentsApiBridgeService::class,
 		LibraryService::class,
 		SettingsService::class,
+		McpAbilityPolicyService::class,
+		McpBootstrap::class,
+		McpServerService::class,
 	];
 
 	/**

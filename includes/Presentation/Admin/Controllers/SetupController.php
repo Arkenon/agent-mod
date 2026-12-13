@@ -182,6 +182,7 @@ final class SetupController
 				'restNamespace'    => Constants::REST_NAMESPACE,
 				'connectorsUrl'    => admin_url('options-connectors.php'),
 				'dashboardUrl'     => admin_url('admin.php?page=agent-mod'),
+				'mcpUrl'           => McpController::pageUrl(),
 				'settingsUrl'      => admin_url('admin.php?page=' . $this->settingsService->optionKey),
 				'proUrl'           => self::PRO_URL,
 				'logoUrl'          => AGENT_MOD_URL . 'includes/Presentation/Admin/Assets/img/agent_mod_logo.jpg',

@@ -90,6 +90,7 @@ final class AdminController
 			[
 				'logoUrl'      => AGENT_MOD_URL . 'includes/Presentation/Admin/Assets/img/agent_mod_logo.jpg',
 				'workspaceUrl' => AGENT_MOD_URL . 'includes/Presentation/Admin/Assets/img/ai_workspace.JPG',
+				'mcpUrl'       => admin_url('admin.php?page=agent-mod-mcp'),
 			]
 		);
 	}

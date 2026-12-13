@@ -1,5 +1,7 @@
 // Pulls in DataViews + Abilities page styles (the ability list is embedded in the wizard).
 @import "../ability-list/style";
+// MCP connection UI (setup MCP step).
+@import "../mcp-settings/style";
 
 // Full-screen: cover the whole admin chrome (menu, admin bar).
 .agent-mod-setup {
@@ -256,4 +258,45 @@
 		max-width: none;
 		padding: 0;
 	}
+}
+
+// Usage choice (MCP or admin chat).
+.agent-mod-setup__choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 16px;
+	margin: 16px 0;
+}
+
+.agent-mod-setup__choice {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 20px;
+	border: 2px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	text-align: left;
+	cursor: pointer;
+	font-size: 14px;
+	line-height: 1.5;
+
+	strong {
+		font-size: 16px;
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: #7b2ff7;
+	}
+
+	&.is-selected {
+		border-color: #7b2ff7;
+		box-shadow: 0 0 0 1px #7b2ff7;
+		background: #f7f2ff;
+	}
+}
+
+.agent-mod-setup .agent-mod-mcp {
+	max-width: none;
 }

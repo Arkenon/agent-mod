@@ -55,6 +55,11 @@ module.exports = {
 			'index.js'
 		),
 		'setup/index': path.resolve(process.cwd(), 'src/setup', 'index.js'),
+		'mcp-settings/index': path.resolve(
+			process.cwd(),
+			'src/mcp-settings',
+			'index.js'
+		),
 		'settings-editor/index': path.resolve(
 			process.cwd(),
 			'src/settings-editor',

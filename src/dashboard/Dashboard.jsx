@@ -33,6 +33,13 @@ function DashboardSidebar() {
 			>
 				{__('Chat with Your Agent', 'agent-mod')}
 			</Button>
+			<Button
+				variant="secondary"
+				href={window.agentModDashboard?.mcpUrl || ''}
+				style={{ width: '100%', justifyContent: 'center' }}
+			>
+				{__('Connect Claude, Cursor or VS Code', 'agent-mod')}
+			</Button>
 			<Card>
 				<CardBody>
 					<VStack spacing={3}>
@@ -44,7 +51,7 @@ function DashboardSidebar() {
 							/>
 						</div>
 						<p style={{ margin: 0, fontSize: '13px', color: '#646970', lineHeight: 1.6 }}>
-							{__('AgentMod brings AI-powered assistant capabilities to WordPress, connecting your site to AI providers through a clean, extensible hook system.', 'agent-mod')}
+							{__('AgentMod lets AI work on your WordPress site: from the AI app you already use, or from a chat panel in wp-admin.', 'agent-mod')}
 						</p>
 					</VStack>
 				</CardBody>
@@ -145,7 +152,7 @@ export default function Dashboard() {
 					<div className="agent-mod-dashboard__header">
 						<h1>{__('Welcome to AgentMod', 'agent-mod')}</h1>
 						<p className="agent-mod-dashboard__subtitle">
-							{__('AI-powered assistant platform for WordPress.', 'agent-mod')}
+							{__('AI agent, chatbot and MCP server for WordPress.', 'agent-mod')}
 						</p>
 					</div>
 
@@ -153,7 +160,7 @@ export default function Dashboard() {
 						<div className="agent-mod-dashboard__main">
 							<div className="agent-mod-dashboard__description">
 								<p>
-									{__('AgentMod is a WordPress AI Agent Platform. Unlike ordinary chatbot plugins, it acts as an orchestration layer built on WordPress\'s native AI infrastructure — connecting your site to AI providers through a clean, extensible architecture.', 'agent-mod')}
+									{__('Let AI write posts and pages, edit blocks, manage media, comments, menus, plugins, themes, users and settings, always within the limits you set. Connect Claude, Cursor, VS Code or another AI app through MCP and use the subscription you already pay for, or chat with an AI agent right here in wp-admin with your own AI provider API key.', 'agent-mod')}
 								</p>
 
 								<div style={{ marginTop: '32px', padding: '16px 20px', borderRadius: '8px', border: '1px dashed var(--wp-admin-theme-color, #3858e9)', background: 'rgba(56,88,233,0.04)' }}>
@@ -210,6 +217,9 @@ export default function Dashboard() {
 										</thead>
 										<tbody>
 											{[
+												{ feature: __('MCP Server (Claude, Cursor, VS Code)', 'agent-mod'), free: true, pro: true },
+												{ feature: __('Read-only, Drafts-only and Full access modes', 'agent-mod'), free: true, pro: true },
+												{ feature: __('100+ Site Tools (content, blocks, media, comments, menus, plugins, users)', 'agent-mod'), free: true, pro: true },
 												{ feature: __('AI Engine & Orchestration', 'agent-mod'), free: true, pro: true },
 												{ feature: __('Multiple Tool Calls', 'agent-mod'), free: true, pro: true },
 												{ feature: __('Admin Chat Widget', 'agent-mod'), free: true, pro: true },
@@ -220,7 +230,7 @@ export default function Dashboard() {
 												{ feature: __('Multi-Agent System', 'agent-mod'), free: false, pro: true },
 												{ feature: __('Agent Tray', 'agent-mod'), free: false, pro: true },
 												{ feature: __('Conversation History', 'agent-mod'), free: false, pro: true },
-												{ feature: __('Additional Abilities (+40)', 'agent-mod'), free: false, pro: true },
+												{ feature: __('Additional Pro Tools (+40)', 'agent-mod'), free: false, pro: true },
 												{ feature: __('Custom AI Skills', 'agent-mod'), free: false, pro: true },
 												{ feature: __('Scheduled Tasks', 'agent-mod'), free: false, pro: true },
 												{ feature: __('Code Snippets', 'agent-mod'), free: false, pro: true },

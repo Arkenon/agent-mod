@@ -1,0 +1,127 @@
+// Shared by the MCP Server page and the setup wizard's MCP step.
+.agent-mod-mcp {
+	max-width: 960px;
+
+	.components-card {
+		margin-bottom: 24px;
+	}
+
+	.components-toggle-control {
+		margin-bottom: 20px;
+	}
+
+	.components-card__header h2 {
+		margin: 0;
+		font-size: 16px;
+	}
+
+	&__intro {
+		font-size: 14px;
+		max-width: 720px;
+	}
+}
+
+.agent-mod-mcp__hint {
+	color: #50575e;
+	font-size: 13px;
+}
+
+.agent-mod-mcp__row {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.agent-mod-mcp__code {
+	position: relative;
+	margin: 8px 0 16px;
+
+	pre {
+		margin: 0;
+		padding: 12px 88px 12px 12px;
+		background: #1e1e1e;
+		color: #f0f0f0;
+		border-radius: 4px;
+		font-size: 12px;
+		line-height: 1.5;
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+
+	.components-button {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		background: #fff;
+	}
+}
+
+.agent-mod-mcp__clients .components-tab-panel__tabs {
+	flex-wrap: wrap;
+	margin-bottom: 8px;
+	border-bottom: 1px solid #ddd;
+}
+
+.agent-mod-mcp__tools {
+	margin: 8px 0 16px;
+
+	li {
+		margin-bottom: 6px;
+	}
+
+	code {
+		font-size: 12px;
+	}
+
+	&.is-muted {
+		opacity: 0.7;
+	}
+}
+
+.agent-mod-mcp__tag {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 2px;
+	background: #e7f5ea;
+	color: #00450c;
+	font-size: 11px;
+
+	&.is-warning {
+		background: #fcf0e3;
+		color: #8a4a00;
+	}
+}
+
+.agent-mod-mcp__error {
+	color: #b32d2e;
+}
+
+.agent-mod-mcp details summary {
+	cursor: pointer;
+	font-weight: 600;
+	margin: 8px 0;
+}
+
+.agent-mod-mcp__extra {
+	margin-top: 24px;
+	border-top: 1px solid #e0e0e0;
+	padding-top: 16px;
+
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+		margin: 8px 0;
+	}
+
+	.agent-mod-mcp__tools li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 6px 10px;
+	}
+
+	.components-checkbox-control {
+		flex: 1 1 320px;
+	}
+}

@@ -36,6 +36,15 @@ agent-mod/
     │   ├── SiteManagementAbilityService.php# Main service for site management abilities
     │   ├── NavigationAbilityService.php    # Navigation menu (wp_navigation) list/get/update abilities
     │   ├── FindAbilitiesAbilityService.php # agent-mod/find-abilities: the agent's tool search (dynamic tool loading)
+    │   ├── MediaAbilityService.php         # Media library: list/get/upload from URL/update/delete, featured image
+    │   ├── CommentAbilityService.php       # Comments: list/get/create-reply/update/moderate/delete (no e-mail/IP output)
+    │   ├── PostLifecycleAbilityService.php # Post types, duplicate as draft, trash/restore/delete, revisions
+    │   ├── BlockEditAbilityService.php     # Block outline + insert/replace/move/delete single blocks by path ("2.1")
+    │   ├── ClassicMenuAbilityService.php   # Classic menus (nav_menu) and menu locations
+    │   ├── WidgetAbilityService.php        # Widget areas and block widgets (core /wp/v2/widgets run internally)
+    │   ├── AppearanceAbilityService.php    # Additional CSS and Customizer theme mods
+    │   ├── SiteHealthAbilityService.php    # Site Health checks, PHP error log tail, run a cron event now
+    │   ├── MetaAbilityService.php          # Term meta and user meta (post meta lives in get-post/update-post)
     │   │
     │   ├── SiteManagement/                 # ⚙️ Site Management Managers
     │   │   ├── Guard.php                   # Capability and security checks
@@ -62,6 +71,7 @@ agent-mod/
     │
     ├── Common/                             # 🛠️ SHARED UTILITIES
     │   ├── Helper.php                      # Sanitization and utility functions
+    │   ├── AbilityHelper.php               # Ability services: input/result helpers, annotation presets, internal REST requests
     │   ├── DI.php                          # Dependency Injection container setup
     │   └── Constants.php                   # Plugin constants (paths, URLs, default configs)
     │
@@ -241,7 +251,7 @@ After the Git release is pushed, the same version is published to WordPress.org 
 
 - Working copy: `%USERPROFILE%\Desktop\svn\agent-mod` (`trunk/`, `tags/<version>/`, `assets/`). Tag folders have no `v` prefix (`tags/1.2.6`).
 - Only TortoiseSVN is installed (`C:\Program Files\TortoiseSVN\bin\TortoiseProc.exe`); there is no `svn` command line client. The user commits from the TortoiseSVN dialog.
-- `trunk/` holds only the runtime files: `build/`, `includes/`, `languages/`, `vendor/`, `composer.json`, `agent-mod.php`, `readme.txt`, `uninstall.php`, `LICENSE`. Never copy `src/`, `docs/`, `node_modules/`, `package*.json`, `webpack.config.js`, `composer.lock`, `.editorconfig`, `.gitignore`, `claude.md` or other dev files.
+- `trunk/` holds only the runtime files: `build/`, `includes/`, `languages/`, `libraries/`, `vendor/`, `composer.json`, `agent-mod.php`, `readme.txt`, `uninstall.php`, `LICENSE`. Never copy `src/`, `docs/`, `bin/`, `node_modules/`, `package*.json`, `webpack.config.js`, `composer.lock`, `.editorconfig`, `.gitignore`, `claude.md` or other dev files.
 - Steps:
   1. Check that `trunk/` equals the previous `tags/<previous version>/` (`diff -rq`), so the starting point is known.
   2. Compare `trunk/` with the plugin folder (`diff -rq` on `includes`, `build`, `languages` and the root files listed above) and copy every changed file into `trunk/`. If JS changed, run `npm run build` first so `build/` is current (npm is broken on this machine, run wp-scripts with node, see memory). Update `vendor/` only when Composer dependencies changed (`composer install --no-dev`).
@@ -252,6 +262,18 @@ After the Git release is pushed, the same version is published to WordPress.org 
      `TortoiseProc.exe /command:commit /path:"<working copy>" /logmsg:"Release <version>: <short summary>"`
      Tell the user to tick the unversioned `tags/<version>` folder (and any missing/deleted files) and press OK.
 - `assets/` (banners, icons, screenshots) is changed only when asked.
+
+## MCP server (added 2026-12, v1.4.0)
+
+AgentMod exposes its abilities to outside AI apps (Claude, Cursor, VS Code…) as an MCP server at `/wp-json/agent-mod/mcp`. Code lives in `includes/Services/Mcp/`, the admin page in `src/mcp-settings/` (`McpController`, `McpRestController`); the setup wizard's MCP path reuses `src/mcp-settings/components`.
+
+- **Bundled MCP Adapter** (`libraries/mcp-adapter/`, runtime files only: `includes/`, `vendor/`, `LICENSE.md`; update with `bin/update-mcp-adapter.sh <version>`). `McpBootstrap` loads it on `plugins_loaded` only when MCP is on, the standalone plugin is not active (`is_plugin_active('mcp-adapter/mcp-adapter.php')`) and no other copy is loaded (`class_exists`). It is deliberately NOT in Composer, and it requires the bundled `vendor/autoload_packages.php` directly — never the adapter's `includes/Autoloader.php`, which declares `WP\MCP\Autoloader` unconditionally and would make activating the standalone plugin in the same request a fatal "Cannot declare class" error.
+- **Settings** are a separate option, `agent_mod_mcp` (`enabled`, `access_mode`, `extra_abilities`), via `McpSettingsService` — not the NCF settings page.
+- **Access modes** (`McpAbilityPolicyService`): `readonly` (only `AbilityResolver::isReadonly()`), `drafts` (default: read-only + the `DRAFTS_ABILITIES` map, filterable by name via `agent_mod_mcp_drafts_abilities`; each entry lists its checks — `status` refuses a non-draft post_status, `post` refuses a post_id that is not a draft, `revision` refuses a revision of a non-draft post — and the wrapped execute callback runs them; duplicate-post has no check because it always creates a draft), `full`. A new write ability that should work in drafts mode goes into that map with the right checks; never add one that changes the live site. Exposed categories: `agent-mod`, `agent-mod-site`, `agent-mod-pro`; the system category and `action_policy: forbidden` are never exposed. PRO removes its agent-configuration abilities with `agent_mod_mcp_abilities` (`McpBridgeService`).
+- **Other plugins' abilities**: the `extra_abilities` setting (picked on the MCP Server page, `describeExtraCandidates()`) adds selected abilities from other categories (`AbilityResolver::isSelectable()` ones only). The access mode applies to them too, so their writes are only exposed in `full`.
+- `McpContext` is set by the transport permission callback, so MCP-only rules never affect the admin chat. The same service adds `destructive` / `open_world` annotations some abilities lack (`wp_register_ability_args`).
+- Auth is Application Passwords (`McpConnectionService` creates/lists/revokes passwords named "AgentMod MCP …"). WordPress only enables them over HTTPS or with `WP_ENVIRONMENT_TYPE` `local`; OAuth 2.1 (needed by claude.ai / ChatGPT connectors) is not implemented yet.
+- `McpActivityLogger` is the server's observability handler; it writes `tools/call` events to `agent_mod_mcp_log` through `McpActivityLogService` (last `MCP_LOG_MAX_ENTRIES`).
 
 ## Agents API integration (infrastructure only — added 2026-11-03, v1.3.7)
 

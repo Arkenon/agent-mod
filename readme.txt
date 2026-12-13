@@ -1,127 +1,148 @@
-=== AgentMod ===
+=== AgentMod – AI Agent, Chatbot & MCP Server for WordPress ===
 Contributors: arkenon
-Tags: ai, agent, chatbot, assistant, abilities
+Tags: ai, mcp, chatbot, claude, ai agent
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.10
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AgentMod is an AI Agent Platform for WordPress that orchestrates native Abilities via the WordPress AI Client.
+Connect Claude, Cursor or any MCP app to WordPress, or chat with an AI agent in wp-admin. Drafts for review, and you decide what AI may do.
 
 == Description ==
 
-AgentMod is an **AI Agent Platform** built natively for WordPress. Unlike standard AI chatbot plugins, AgentMod acts as an orchestration layer on top of the *Connectors*, *WP AI Client* infrastructure introduced in WordPress 7.0.
+AgentMod lets AI work on your WordPress site. Ask in plain words, and it does the work:
 
-Instead of writing custom integration code (glue-code) for external services, AgentMod creates an **Ability Economy**: it reads abilities exposed by plugins like WooCommerce (`create_order`), Core (`get_site_info`), or Native Custom Fields (`create_post_type`) directly from the WordPress Core Registry and makes them available to AI agents — turning your site into an autonomous operating platform.
+* "Write a blog post about our summer sale and save it as a draft."
+* "Find every page that mentions our old phone number and show me where."
+* "Install a contact form plugin and activate it."
+* "Which plugins have updates waiting?"
+* "Create a hero section pattern with a heading, text and a button."
+* "Change the site's time zone to Europe/Istanbul."
 
 [youtube https://www.youtube.com/watch?v=zTKy_T0Ilak]
 
-= Key Features (Free Version) =
+= Two ways to use it =
 
-**AI Orchestration Engine**
-A stateless, model-agnostic agent engine built on the native WordPress AI Client. Supports sequential and parallel multiple ability calls via `WP_AI_Client_Ability_Function_Resolver`.
+**1. From the AI app you already use (MCP server)**
+AgentMod turns your site into an MCP server. MCP (Model Context Protocol) is the open standard AI apps use to work with other software. Connect Claude Desktop, Claude Code, Cursor, VS Code or any other MCP client, and work on your site from there. Your AI app uses your existing subscription: no API key is needed in WordPress.
 
-**Admin Chat Widget**
-A React-based chat panel triggered from the WordPress Admin Bar. Built with `@wordpress/components` Modal architecture. Includes a "New Topic" button to reset the session and conversation history at any time.
+**2. From a chat panel inside wp-admin**
+Open the AgentMod chat from the admin bar and talk to your site's AI agent. This uses your own AI provider API key (OpenAI, Anthropic, Google and others) through the WordPress AI Client and Connectors.
 
-**Context Scope Selector**
-A toggle control inside the chat composer that lets the user decide whether the AI agent can read site data or should operate on general knowledge only.
+Both use the same AgentMod tools, and you can use both at once.
 
-**Search & Content Tools**
-- Search queries return a maximum of 20 post titles/excerpts per call.
-- Full content processing is limited to a maximum of 5 post bodies at once. Requests like *"Analyze all 500 posts"* are gracefully declined.
-- A maximum of 10 ability calls are allowed per message cycle.
+= You stay in control =
 
-**Write Action Confirmation Modal**
-When an agent triggers a database-modifying ability such as `create_post` or `send_email`, an approval modal is shown to the user with a summary of the action. The operation is not executed until the user explicitly confirms.
+* **Access modes for AI apps.** *Read only*: AI apps can look but not change anything. *Drafts only* (the default): they write posts and pages as drafts for you to review, and can copy a live page into a draft to rework it; published content, plugins, themes, users and settings stay untouched. *Full access*: every tool your account may use.
+* **Your permissions, never more.** AI apps sign in with a connection password for your account and can only do what your WordPress user is allowed to do. Revoke a connection with one click.
+* **Asks before risky changes.** Tools that delete or overwrite data are marked as such, so AI apps ask you first. In the admin chat, every change waits for your approval in a confirmation dialog.
+* **Built-in guards.** AgentMod refuses changes that would break your site: changing the site address, deactivating AgentMod itself, deleting the active theme, removing the last administrator or your own account. Passwords are never shown to the AI; WordPress sends its usual emails instead.
+* **Activity log.** Every tool call from an AI app is logged with the time, user, tool and result.
 
-**Smart Response Rendering**
-- Plain text responses are rendered as Markdown with "Copy Text" and "Create Draft" action buttons.
-- Code block responses (HTML, CSS, PHP, etc.) are displayed in a syntax-highlighted `<pre>` container with a "Copy Code" button.
+= Get started in two minutes =
 
-**Site Management Abilities**
-A group of abilities that let the agent administer the WordPress installation itself, covering the same ground as the `wp plugin`, `wp theme`, `wp option`, `wp user`, `wp core` and `wp cron` command families — without needing shell access or WP-CLI:
-- Plugins and themes: list, look up, search the WordPress.org directory, install from a slug or a .zip, activate, deactivate, update and delete.
-- Settings: browse WordPress' registered settings with their declared types, and update them with schema validation. Individual options can be read and written too.
-- System: report the WordPress, PHP and MySQL versions, pending updates and whether the site permits file modifications; list scheduled cron events; flush the object cache and rewrite rules.
-- Users: list accounts, create users, edit profiles, change roles, send password resets and delete accounts with content reassignment.
+1. Install and activate AgentMod.
+2. The setup wizard asks how you want to use it.
+3. *MCP:* choose an access mode, create a connection password and paste the ready-made configuration into Claude, Cursor or VS Code.
+4. *Admin chat:* connect an AI provider under Settings → Connectors, then click the AgentMod icon in the admin bar.
 
-Every destructive or state-changing ability in this group goes through the approval modal, and guards refuse the operations that would break the site: writing `siteurl`, deactivating AgentMod itself, deleting the active theme, removing the last administrator or the account you are signed in as. Passwords are never generated into a response — WordPress sends its standard emails instead.
+= What AI can do on your site =
 
-**Ability Registry Browser**
-A dedicated sub-menu page under AgentMod lists all abilities currently registered on WordPress Core Registry, with detailed information for each.
+AgentMod (free) includes more than 100 tools:
 
-**Secure System Directives**
-The `PromptBuilder` enforces strict system-level directives that prevent agents from performing destructive actions and require them to ask clarifying questions in ambiguous situations.
+* **Content:** list, read, create and update posts, pages and custom post types; duplicate a page as a draft; trash, restore and delete; revisions with restore; find and replace text across many posts with a preview first.
+* **Block editing:** read a page's block outline and insert, replace, move or delete single blocks without rewriting the whole page.
+* **Media:** browse the media library, upload from a URL, fill in alt text and captions, set featured images, delete.
+* **Comments:** list, reply, approve, unapprove, mark as spam, trash and delete. Commenter e-mail and IP addresses are never shown to the AI.
+* **Design:** block templates and template parts, patterns, global styles (colors, fonts, spacing), navigation menus, classic menus and menu locations, widgets, Additional CSS and Customizer settings, with block markup validation.
+* **Categories, tags and custom taxonomies,** with term custom fields.
+* **Plugins and themes:** list, search the WordPress.org directory, install, activate, deactivate, update and delete.
+* **Users:** list, create, edit profiles, roles and custom profile fields, send password resets and delete with content reassignment.
+* **Settings and system:** read and update WordPress settings with validation; Site Health checks; the PHP error log; WordPress/PHP/MySQL versions, pending updates, scheduled events (run one now), cache and permalink flushes.
 
-**Developer Hook System**
-A comprehensive set of PHP and JavaScript hooks for extending AgentMod:
-- Filters for prompt modification (before/after)
-- Actions for ability execution lifecycle (before/after)
-- ChatPanel UI customization hooks (add/remove tools, sections)
+**Tools from other plugins:** abilities that other plugins register through the WordPress Abilities API (WooCommerce and others) are available to the admin chat, and you can choose which ones AI apps may use over MCP.
 
-= Get Pro to Unlock More Features =
+= Get Pro to unlock more =
 
-Unlock advanced features and take your AI Agents to the next level.
-
-* AgentMod Hub: Browse and import ready-to-use agents, skills, and more from a public hub, no manual setup required.
-* Multi-Agent System: Create and manage multiple specialized AI agents, each with its own role and personality.
-* Agent Tray: Switch between your AI agents right from the chat interface.
-* Conversation History: Automatically save, search, and restore past conversations.
-* Additional Abilities: Unlock 40+ extra abilities for your agents to work with.
-* AI Skills: Attach reusable, custom skills to your agents.
-* Full-Screen Workspace: A dedicated, distraction-free environment to manage every AI feature in one place.
-* Scheduled Tasks: Build multi-step scheduled agent runs and make your website act autonomously.
-* Frontend Widgets: Add AI-powered widgets to your site, such as contact forms or FAQ floating chat panels.
-* Code Snippets: Save, manage, and run code snippets alongside your AI agents.
-* Import / Export Tools: Export and import settings, custom fields, and plugin configuration.
-
-= Provider Agnostic =
-
-AgentMod does not lock you into any specific AI provider. It works with any provider supported by the WordPress AI Client, including OpenAI, Anthropic, and others configured via provider plugins.
+* Full-screen AI Workspace: one distraction-free place for every AI feature.
+* Multiple agents, each with its own role, personality and model, and an Agent Tray to switch between them.
+* AgentMod Hub: import ready-made agents and skills.
+* AI Skills: reusable instructions you attach to agents.
+* Conversation history: save, search and restore past chats.
+* Frontend widgets: AI contact forms, FAQ and floating chat panels for your visitors.
+* Scheduled tasks: multi-step agent runs on a schedule.
+* Code snippets and theme/plugin file editing, also available to AI apps over MCP.
+* Import / export of settings and configuration.
 
 = Requirements =
 
-* WordPress 7.0 or higher (requires native WP AI Client & Abilities API)
+* WordPress 7.0 or higher (WordPress AI Client and Abilities API)
 * PHP 7.4 or higher
-* An active AI provider plugin compatible with WordPress AI Client
+* MCP server: Application Passwords, which WordPress turns on for sites served over HTTPS (and for local development sites)
+* Admin chat: an AI provider plugin compatible with the WordPress AI Client, with an API key
 
 == Frequently Asked Questions ==
 
-= Who is this plugin for? =
+= What is MCP? =
 
-AgentMod is designed for WordPress site owners, developers, and agencies who want to leverage AI agents to automate tasks on their site using the native WordPress Abilities API — without writing custom integration code for each service.
+MCP (Model Context Protocol) is an open standard that lets AI apps use tools in other software. With AgentMod's MCP server, an AI app such as Claude can read and change your site using AgentMod's tools, within the access mode you choose.
 
-= Does AgentMod work with any AI provider? =
+= Do I need an API key? =
 
-Yes. AgentMod is fully provider agnostic. It uses the native WordPress AI Client layer, so any AI provider plugin compatible with WordPress 7.0's AI infrastructure will work.
+Not for MCP: your AI app (Claude, Cursor, VS Code…) uses your existing subscription. The admin chat needs an API key from an AI provider, because the AI runs from your WordPress site.
 
-= What is an "Ability" in this context? =
+= Which AI apps can connect? =
 
-An Ability is a registered, callable action exposed by a WordPress plugin through the Core Abilities Registry. For example, WooCommerce might expose a `create_order` ability, or a booking plugin might expose `book_appointment`. AgentMod reads these automatically and makes them available to the AI agent.
+Any MCP client that supports the Streamable HTTP transport with custom headers, including Claude Code, Cursor and VS Code. Claude Desktop connects through the official `@automattic/mcp-wordpress-remote` proxy. The MCP Server page shows a ready-to-paste configuration for each. Apps that only accept OAuth sign-in, such as ChatGPT connectors and claude.ai web connectors, are not supported yet.
 
-= Can the AI agent delete my content? =
+= Can AI delete my content? =
 
-No. Destructive actions (`delete`, `erase`, `trash`) are strictly prohibited by system-level directives in AgentMod's PromptBuilder. The agent will never execute a delete operation directly. Any write or modifying action additionally requires explicit user confirmation via an approval modal before it is executed.
+Not in the default *Drafts only* mode: AI apps can read and write drafts, nothing more. In *Full access* mode they can use every tool your account may use; tools that delete or overwrite data are marked so your AI app asks you first. In the admin chat every change waits for your approval.
 
-= Is there a limit on how much content the AI can read? =
+= Do I need the MCP Adapter plugin? =
 
-Yes, hard limits are enforced to manage performance and token costs:
-- Search results: maximum 20 titles/excerpts per query
-- Full content reading: maximum 5 post bodies per cycle
-- Ability calls per message: maximum 10
+No. AgentMod includes the official WordPress MCP Adapter. If you install the MCP Adapter plugin or another plugin that ships it, AgentMod uses that copy instead.
 
-= Where can I see which Abilities are available? =
+= Does the admin chat work with any AI provider? =
 
-Under the AgentMod menu in your WordPress admin, there is a dedicated **Abilities** sub-page that lists all abilities currently registered in the WordPress Core Registry, along with their details and parameters.
+Yes. AgentMod uses the WordPress AI Client, so any provider plugin compatible with it works: OpenAI, Anthropic, Google and others.
 
-= What happens if I want to create a post via the agent? =
+= Is there a limit on how much content the AI reads? =
 
-If you ask the agent to create a post, it will show you a confirmation modal summarizing the action before anything is written to the database. You must explicitly approve the action for it to proceed.
+Yes, to keep requests fast and costs low. Searches return at most 20 items per call and full content is read for at most 5 posts at once. Both limits can be changed under AgentMod → Settings.
+
+= Where can I see which tools are available? =
+
+AgentMod → MCP Server lists the tools available to AI apps in the current access mode. AgentMod → Abilities lists every ability registered on your site.
+
+= For developers =
+
+AgentMod is built on the WordPress Abilities API and AI Client. Its MCP server is registered with the MCP Adapter at `/wp-json/agent-mod/mcp`. Filters include `agent_mod_mcp_abilities` (the tools exposed over MCP; other plugins' abilities can also be picked on the MCP Server page), `agent_mod_mcp_drafts_abilities`, `agent_mod_mcp_categories` and `agent_mod_mcp_required_capability`, plus prompt and ability execution hooks for the admin chat. Abilities may declare `annotations.readonly`, `annotations.destructive` and an `action_policy` (`direct`, `preview` or `forbidden`).
+
+== Screenshots ==
+
+1. MCP Server page: turn the server on, pick an access mode and connect Claude, Cursor or VS Code with a connection password.
+2. The tools AI apps may use in the selected access mode, and tools from other plugins you can allow.
+3. Activity log: every tool call made by a connected AI app. In drafts-only mode, changes to published content are refused.
+4. Setup wizard: choose between connecting an AI app over MCP and chatting inside WordPress admin.
+5. The admin chat: ask the AI agent to work on your site, in Ask, Plan or Execute mode.
+6. Highlight the tools the agent should use for a message.
+7. The AgentMod dashboard.
 
 == Changelog ==
+= 1.4.0 =
+* New: MCP server. Connect Claude (Claude Code and Claude Desktop), Cursor, VS Code and other AI apps to your site at `/wp-json/agent-mod/mcp`. They use the AI subscription you already have, so no API key is needed in WordPress. The new AgentMod > MCP Server page creates a connection password with one click and shows a ready-to-copy setup for each app.
+* New: Access modes for AI apps. Read only: they can look but not change anything. Drafts only (the default): they write posts and pages as drafts, can copy a live page into a draft to rework it, and cannot touch published content, plugins, themes, users or settings. Full access: every tool your account may use. Your own WordPress permissions always apply.
+* New: MCP activity log: every tool call made by a connected AI app, with time, user, tool and result.
+* New: Tools from other plugins: choose which abilities other plugins register (WooCommerce and others) AI apps may use over MCP.
+* New: The MCP Adapter library is bundled. When the standalone MCP Adapter plugin is active, AgentMod uses it instead.
+* New: 48 tools, more than 100 in total. Media library (browse, upload from a URL, alt text and captions, featured images, delete); comments (list, reply, approve, spam, trash, delete; commenter e-mail and IP are never shown to the AI); duplicate a post as a draft, trash, restore and delete; revisions with restore; block editing (read a page's block outline and insert, replace, move or delete a single block); classic menus and menu locations; widgets; Additional CSS and Customizer settings; Site Health, the PHP error log and running a scheduled event; term and user custom fields.
+* New: The setup wizard asks how you want to use AgentMod: from an AI app over MCP, or from the admin chat with your own API key.
+* Updated: New plugin name, description and Dashboard text that explain what AgentMod does in plain words.
+* Updated: Tools that delete or overwrite data are marked as destructive, so AI apps ask you before using them.
+
 = 1.3.10 =
 * Updated: Tested up to WordPress 7.2.
 * Fixed: On WordPress 7.2 the settings and agent screens built with Native Custom Fields did not show their fields ("Error initializing fields" in the console). The bundled Native Custom Fields library is updated to 1.4.8.
@@ -340,6 +361,7 @@ Composer Packages:
 Libraries:
 
 * Native Custom Fields - Copyright (c) Arkenon (https://wordpress.org/plugins/native-custom-fields/)
+* MCP Adapter - Copyright (c) WordPress.org Contributors, GPLv2 or later (https://github.com/WordPress/mcp-adapter)
 
 == Source Code ==
 

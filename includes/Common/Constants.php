@@ -67,6 +67,48 @@ class Constants
 	public const SYSTEM_ABILITY_CATEGORY = 'agent-mod-system';
 
 	/**
+	 * Ability categories AgentMod's MCP server exposes as tools. The system
+	 * category is never exposed: its abilities drive the admin chat UI.
+	 * Filterable via `agent_mod_mcp_categories`.
+	 *
+	 * @since 1.4.0
+	 */
+	public const MCP_EXPOSED_CATEGORIES = ['agent-mod', 'agent-mod-site', 'agent-mod-pro'];
+
+	/**
+	 * MCP server id, REST namespace and route: the server answers at
+	 * /wp-json/agent-mod/mcp.
+	 *
+	 * @since 1.4.0
+	 */
+	public const MCP_SERVER_ID = 'agent-mod';
+	public const MCP_ROUTE_NAMESPACE = 'agent-mod';
+	public const MCP_ROUTE = 'mcp';
+
+	/**
+	 * Default MCP access mode: 'readonly', 'drafts' or 'full'.
+	 *
+	 * @since 1.4.0
+	 */
+	public const MCP_ACCESS_MODE_DEFAULT = 'drafts';
+
+	/**
+	 * Capability a user needs to connect to the MCP server. Each tool still
+	 * checks its own ability permission. Filterable via
+	 * `agent_mod_mcp_required_capability`.
+	 *
+	 * @since 1.4.0
+	 */
+	public const MCP_REQUIRED_CAPABILITY = 'edit_posts';
+
+	/**
+	 * Most entries kept in the MCP activity log.
+	 *
+	 * @since 1.4.0
+	 */
+	public const MCP_LOG_MAX_ENTRIES = 200;
+
+	/**
 	 * Default tool loading strategy: 'dynamic' sends a small tool set and lets
 	 * the agent load the rest through agent-mod/find-abilities; 'all' sends
 	 * every allowed ability on every request.
