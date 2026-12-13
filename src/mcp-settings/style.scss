@@ -125,3 +125,14 @@
 		flex: 1 1 320px;
 	}
 }
+
+.agent-mod-mcp__tool-mode,
+.agent-mod-mcp__integrations {
+	margin-top: 24px;
+	border-top: 1px solid #e0e0e0;
+	padding-top: 16px;
+}
+
+.agent-mod-mcp__integrations .agent-mod-mcp__tools li {
+	margin-bottom: 12px;
+}

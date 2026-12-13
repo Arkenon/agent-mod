@@ -91,6 +91,7 @@ final class McpAdminService
 			'adapter'      => $this->adapterStatus(),
 			'tools'        => $this->policy->describeTools($settings['access_mode']),
 			'extraTools'   => $this->policy->describeExtraCandidates(),
+			'integrations' => $this->policy->describeIntegrations(),
 			'passwords'    => $this->connection->listPasswords($userId),
 			'appPasswords' => [
 				'available' => true === $availability,

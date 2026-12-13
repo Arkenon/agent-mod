@@ -73,7 +73,23 @@ class Constants
 	 *
 	 * @since 1.4.0
 	 */
-	public const MCP_EXPOSED_CATEGORIES = ['agent-mod', 'agent-mod-site', 'agent-mod-pro'];
+	public const MCP_EXPOSED_CATEGORIES = ['agent-mod', 'agent-mod-site', 'agent-mod-integrations', 'agent-mod-woocommerce', 'agent-mod-pro'];
+
+	/**
+	 * Ability category of AgentMod's tools for other plugins (ACF, Redirection, Contact Form 7).
+	 *
+	 * @var string
+	 * @since 1.4.1
+	 */
+	public const INTEGRATIONS_ABILITY_CATEGORY = 'agent-mod-integrations';
+
+	/**
+	 * Ability category of AgentMod's WooCommerce tools.
+	 *
+	 * @var string
+	 * @since 1.4.1
+	 */
+	public const WOOCOMMERCE_ABILITY_CATEGORY = 'agent-mod-woocommerce';
 
 	/**
 	 * MCP server id, REST namespace and route: the server answers at

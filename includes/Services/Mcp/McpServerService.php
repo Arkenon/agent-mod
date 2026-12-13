@@ -92,7 +92,7 @@ final class McpServerService
 			[\WP\MCP\Transport\HttpTransport::class],
 			\WP\MCP\Infrastructure\ErrorHandling\ErrorLogMcpErrorHandler::class,
 			McpActivityLogger::class,
-			$this->policy->toolNames(),
+			$this->policy->serverToolNames(),
 			[],
 			[],
 			[$this, 'checkTransportPermission']

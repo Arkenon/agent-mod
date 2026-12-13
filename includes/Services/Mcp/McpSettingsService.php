@@ -62,9 +62,35 @@ final class McpSettingsService
 	public const MODES = [self::MODE_READONLY, self::MODE_DRAFTS, self::MODE_FULL];
 
 	/**
+	 * Tool mode: every tool is listed to the AI app.
+	 *
+	 * @var string
+	 * @since 1.4.1
+	 */
+	public const TOOLS_ALL = 'all';
+
+	/**
+	 * Tool mode: only the search and run tools are listed; the AI app finds
+	 * the other tools with the search tool. For apps that limit the number of
+	 * tools or with very many tools.
+	 *
+	 * @var string
+	 * @since 1.4.1
+	 */
+	public const TOOLS_SEARCH = 'search';
+
+	/**
+	 * Tool modes.
+	 *
+	 * @var string[]
+	 * @since 1.4.1
+	 */
+	public const TOOL_MODES = [self::TOOLS_ALL, self::TOOLS_SEARCH];
+
+	/**
 	 * Returns the saved settings merged with the defaults.
 	 *
-	 * @return array{enabled: bool, access_mode: string, extra_abilities: string[]}
+	 * @return array{enabled: bool, access_mode: string, extra_abilities: string[], tool_mode: string, disabled_integrations: string[]}
 	 * @since 1.4.0
 	 */
 	public function get(): array
@@ -78,6 +104,8 @@ final class McpSettingsService
 			'enabled'     => ! empty($saved['enabled']),
 			'access_mode' => in_array($mode, self::MODES, true) ? $mode : Constants::MCP_ACCESS_MODE_DEFAULT,
 			'extra_abilities' => self::sanitizeNames($saved['extra_abilities'] ?? []),
+			'tool_mode'       => in_array($saved['tool_mode'] ?? '', self::TOOL_MODES, true) ? (string) $saved['tool_mode'] : self::TOOLS_ALL,
+			'disabled_integrations' => self::sanitizeKeys($saved['disabled_integrations'] ?? []),
 		];
 	}
 
@@ -109,9 +137,9 @@ final class McpSettingsService
 	 * Saves the given settings. Unknown keys are ignored; missing keys keep
 	 * their current value.
 	 *
-	 * @param array<string, mixed> $data Raw input (enabled, access_mode, extra_abilities).
+	 * @param array<string, mixed> $data Raw input (enabled, access_mode, extra_abilities, tool_mode, disabled_integrations).
 	 *
-	 * @return array{enabled: bool, access_mode: string, extra_abilities: string[]} The saved settings.
+	 * @return array<string, mixed> The saved settings.
 	 * @since 1.4.0
 	 */
 	public function update(array $data): array
@@ -133,6 +161,14 @@ final class McpSettingsService
 			$settings['extra_abilities'] = self::sanitizeNames($data['extra_abilities']);
 		}
 
+		if (isset($data['tool_mode']) && in_array($data['tool_mode'], self::TOOL_MODES, true)) {
+			$settings['tool_mode'] = (string) $data['tool_mode'];
+		}
+
+		if (array_key_exists('disabled_integrations', $data)) {
+			$settings['disabled_integrations'] = self::sanitizeKeys($data['disabled_integrations']);
+		}
+
 		update_option(self::OPTION, $settings, false);
 
 		return $settings;
@@ -146,6 +182,45 @@ final class McpSettingsService
 	public function getExtraAbilities(): array
 	{
 		return $this->get()['extra_abilities'];
+	}
+
+	/**
+	 * The tool mode.
+	 *
+	 * @return string One of the TOOLS_* constants.
+	 * @since 1.4.1
+	 */
+	public function getToolMode(): string
+	{
+		$mode = (string) apply_filters('agent_mod_mcp_tool_mode', $this->get()['tool_mode']);
+
+		return in_array($mode, self::TOOL_MODES, true) ? $mode : self::TOOLS_ALL;
+	}
+
+	/**
+	 * Integrations the site administrator turned off.
+	 *
+	 * @return string[] Integration IDs.
+	 * @since 1.4.1
+	 */
+	public function getDisabledIntegrations(): array
+	{
+		return $this->get()['disabled_integrations'];
+	}
+
+	/**
+	 * Sanitizes a list of keys.
+	 *
+	 * @param mixed $keys Raw list.
+	 *
+	 * @return string[]
+	 * @since 1.4.1
+	 */
+	private static function sanitizeKeys($keys): array
+	{
+		return array_values(array_unique(array_filter(array_map(static function ($key): string {
+			return sanitize_key((string) $key);
+		}, (array) $keys))));
 	}
 
 	/**

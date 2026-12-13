@@ -298,20 +298,46 @@ class AbilityCatalog
 		$fields = [
 			3 => mb_strtolower($ability->get_name()),
 			2 => mb_strtolower($ability->get_label() . ' ' . $ability->get_category()),
-			1 => mb_strtolower(wp_strip_all_tags($ability->get_description())),
+			1 => mb_strtolower(wp_strip_all_tags($ability->get_description()) . ' ' . $this->inputWords($ability)),
 		];
 
-		$score = 0;
+		$score   = 0;
+		$matched = 0;
 
 		foreach ($words as $word) {
+			$hit = false;
+
 			foreach ($fields as $weight => $text) {
 				if (false !== mb_strpos($text, $word)) {
 					$score += $weight;
+					$hit    = true;
 				}
 			}
+
+			$matched += $hit ? 1 : 0;
 		}
 
-		return $score;
+		// An ability that matches more of the query's words ranks above one
+		// that matches a single word in many places ("seo title meta
+		// description" should find the SEO tools before every "meta" tool).
+		return $score ? $score + $matched * $matched * 2 : 0;
+	}
+
+	/**
+	 * The ability's input field names as words ("meta_description" becomes
+	 * "meta description"), so a search finds tools by the fields they set.
+	 *
+	 * @param WP_Ability $ability The ability.
+	 *
+	 * @return string
+	 * @since 1.4.1
+	 */
+	private function inputWords(WP_Ability $ability): string
+	{
+		$schema = $ability->get_input_schema();
+		$names  = is_array($schema) && isset($schema['properties']) && is_array($schema['properties']) ? array_keys($schema['properties']) : [];
+
+		return str_replace(['_', '-'], ' ', implode(' ', array_map('strval', $names)));
 	}
 
 	/**

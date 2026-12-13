@@ -4,7 +4,7 @@ Tags: ai, mcp, chatbot, claude, ai agent
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,9 +60,22 @@ AgentMod (free) includes more than 100 tools:
 * **Categories, tags and custom taxonomies,** with term custom fields.
 * **Plugins and themes:** list, search the WordPress.org directory, install, activate, deactivate, update and delete.
 * **Users:** list, create, edit profiles, roles and custom profile fields, send password resets and delete with content reassignment.
-* **Settings and system:** read and update WordPress settings with validation; Site Health checks; the PHP error log; WordPress/PHP/MySQL versions, pending updates, scheduled events (run one now), cache and permalink flushes.
+* **Settings and system:** read and update WordPress settings with validation; Site Health checks; the PHP error log; WordPress/PHP/MySQL versions, pending updates, scheduled events (run one now), cache and permalink flushes, including the page cache of WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround, WP-Optimize, Breeze, Cache Enabler, Hummingbird, Nginx Helper and Autoptimize.
 
-**Tools from other plugins:** abilities that other plugins register through the WordPress Abilities API (WooCommerce and others) are available to the admin chat, and you can choose which ones AI apps may use over MCP.
+= Works with your plugins =
+
+When these plugins are active, AgentMod adds tools for them:
+
+* **Native Custom Fields:** create and edit custom post types, taxonomies, options pages and the meta fields of posts, terms and users, with the plugin's own tools.
+* **WooCommerce:** customers, coupons, product variations, product categories and attributes, stock updates for many products at once, refunds, sales reports and best sellers, store totals, shipping zones and tax rates, next to WooCommerce's own product and order tools.
+* **Advanced Custom Fields:** read and fill in the custom field values of posts, pages, terms, users and options pages, with type checks.
+* **Contact Form 7:** list, create and edit forms and their mail settings; read the messages Flamingo saved.
+* **Redirection:** list, add, change and delete redirects; see the 404 errors visitors hit.
+* **Yoast SEO, Rank Math, All in One SEO, SEOPress, Elementor, Fluent Forms, WPForms:** their own AI tools (WordPress Abilities) are offered to AI apps automatically.
+
+Each plugin can be turned off for AI apps on the MCP Server page. Abilities that any other plugin registers are available to the admin chat, and you can pick which ones AI apps may use over MCP.
+
+**Tool search mode:** with many plugins, an AI app can get three tools (search, run a read-only tool, run a tool) instead of hundreds and find the rest by searching. Useful for apps that limit the number of tools.
 
 = Get Pro to unlock more =
 
@@ -115,7 +128,7 @@ Yes, to keep requests fast and costs low. Searches return at most 20 items per c
 
 = Where can I see which tools are available? =
 
-AgentMod → MCP Server lists the tools available to AI apps in the current access mode. AgentMod → Abilities lists every ability registered on your site.
+AgentMod → MCP Server lists the tools available to AI apps in the current access mode, and lets you turn plugin integrations off or switch to tool search mode. AgentMod → Abilities lists every ability registered on your site.
 
 = For developers =
 
@@ -132,6 +145,16 @@ AgentMod is built on the WordPress Abilities API and AI Client. Its MCP server i
 7. The AgentMod dashboard.
 
 == Changelog ==
+= 1.4.1 =
+* New: Plugin integrations over MCP. While these plugins are active, AI apps get their tools automatically, each group can be turned off on the MCP Server page: Native Custom Fields, WooCommerce, Yoast SEO, Rank Math, All in One SEO, SEOPress, Advanced Custom Fields, Elementor, Fluent Forms, WPForms, Contact Form 7 and Redirection.
+* New: 23 WooCommerce tools: customers, coupons, product variations, product categories and attributes, stock updates for many products at once, refunds, sales reports and best sellers, store totals, shipping zones and tax rates.
+* New: Advanced Custom Fields tools: read and fill in the field values of posts, pages, terms, users and options pages.
+* New: Contact Form 7 tools: list, create, edit and delete forms and their mail settings; read the messages Flamingo saved.
+* New: Redirection tools: list, add, change and delete redirects; see the 404 errors visitors hit.
+* New: Tool search mode for MCP. AI apps get three tools (search, run a read tool, run a write tool) instead of the full list, for apps that handle many tools poorly. Access modes apply the same way.
+* Updated: Flush caches also clears the page cache of 12 cache plugins (WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed Cache, WP Fastest Cache and others).
+* Updated: Tool search ranks tools that match more words of the request higher and also looks at their input fields. This improves the admin chat too.
+
 = 1.4.0 =
 * New: MCP server. Connect Claude (Claude Code and Claude Desktop), Cursor, VS Code and other AI apps to your site at `/wp-json/agent-mod/mcp`. They use the AI subscription you already have, so no API key is needed in WordPress. The new AgentMod > MCP Server page creates a connection password with one click and shows a ready-to-copy setup for each app.
 * New: Access modes for AI apps. Read only: they can look but not change anything. Drafts only (the default): they write posts and pages as drafts, can copy a live page into a draft to rework it, and cannot touch published content, plugins, themes, users or settings. Full access: every tool your account may use. Your own WordPress permissions always apply.

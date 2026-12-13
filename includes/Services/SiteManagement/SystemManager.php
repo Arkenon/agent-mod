@@ -217,6 +217,7 @@ class SystemManager
 		// Default to doing both when the agent passes no explicit toggles.
 		$flushCache   = ! array_key_exists('object_cache', $input) || ! empty($input['object_cache']);
 		$flushRewrite = ! array_key_exists('rewrite_rules', $input) || ! empty($input['rewrite_rules']);
+		$flushPages   = ! array_key_exists('page_cache', $input) || ! empty($input['page_cache']);
 
 		$done = [];
 
@@ -230,6 +231,17 @@ class SystemManager
 			$done[] = __('rewrite rules', 'agent-mod');
 		}
 
+		$pages = ['purged' => [], 'failed' => []];
+
+		if ($flushPages) {
+			$pages = PageCachePurger::purgeAll();
+
+			if (! empty($pages['purged'])) {
+				/* translators: %s: comma-separated caching plugin names. */
+				$done[] = sprintf(__('page cache (%s)', 'agent-mod'), implode(', ', $pages['purged']));
+			}
+		}
+
 		if (empty($done)) {
 			return new WP_Error(
 				'agent_mod_nothing_to_flush',
@@ -241,6 +253,8 @@ class SystemManager
 			'success'       => true,
 			'object_cache'  => $flushCache,
 			'rewrite_rules' => $flushRewrite,
+			'page_cache'    => $pages['purged'],
+			'page_cache_failed' => $pages['failed'],
 			'message'       => sprintf(
 				/* translators: %s: comma-separated list of flushed caches. */
 				__('Flushed: %s.', 'agent-mod'),

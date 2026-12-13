@@ -1162,7 +1162,7 @@ class SiteManagementAbilityService
 			'agent-mod/flush-caches',
 			[
 				'label'               => __('Flush Caches', 'agent-mod'),
-				'description'         => __('Clears the WordPress object cache and regenerates the URL rewrite rules. Use this when changes are not showing up on the front end, or after changing permalinks. Both operations are safe and reversible, so this runs without asking for confirmation.', 'agent-mod'),
+				'description'         => __('Clears the caches: the WordPress object cache, the page cache of the active caching plugin (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround, WP-Optimize, Breeze, Cache Enabler, Hummingbird, Nginx Helper, Autoptimize) and the URL rewrite rules. Use this when changes are not showing up on the front end, after editing a page or the design, or after changing permalinks. All of these are safe and reversible.', 'agent-mod'),
 				'category'            => self::CATEGORY,
 				'execute_callback'    => function ($input = null) {
 					return $this->system->flushCaches($this->toArray($input));
@@ -1183,6 +1183,11 @@ class SiteManagementAbilityService
 							'default'     => true,
 							'description' => __('Whether to regenerate the rewrite rules. Defaults to true.', 'agent-mod'),
 						],
+						'page_cache'    => [
+							'type'        => 'boolean',
+							'default'     => true,
+							'description' => __('Whether to purge the page cache of the active caching plugin. Defaults to true.', 'agent-mod'),
+						],
 					],
 					'default'    => [],
 				],
@@ -1192,6 +1197,8 @@ class SiteManagementAbilityService
 						'success'       => ['type' => 'boolean'],
 						'object_cache'  => ['type' => 'boolean'],
 						'rewrite_rules' => ['type' => 'boolean'],
+						'page_cache'    => ['type' => 'array', 'items' => ['type' => 'string']],
+						'page_cache_failed' => ['type' => 'object'],
 						'message'       => ['type' => 'string'],
 					],
 				],

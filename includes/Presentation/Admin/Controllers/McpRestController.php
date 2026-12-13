@@ -5,7 +5,7 @@
  *
  * Routes (agent-mod/v1, administrators only):
  * - GET    /mcp                  page state
- * - POST   /mcp/settings         save enabled / access_mode / extra_abilities
+ * - POST   /mcp/settings         save enabled / access_mode / extra_abilities / tool_mode / disabled_integrations
  * - POST   /mcp/passwords        create a connection password
  * - DELETE /mcp/passwords/<uuid> revoke a connection password
  * - DELETE /mcp/log              clear the activity log
@@ -110,6 +110,8 @@ final class McpRestController
 				'enabled'     => ['type' => 'boolean'],
 				'access_mode' => ['type' => 'string', 'enum' => McpSettingsService::MODES],
 				'extra_abilities' => ['type' => 'array', 'items' => ['type' => 'string']],
+				'tool_mode'       => ['type' => 'string', 'enum' => McpSettingsService::TOOL_MODES],
+				'disabled_integrations' => ['type' => 'array', 'items' => ['type' => 'string']],
 			],
 		]);
 
@@ -166,7 +168,7 @@ final class McpRestController
 	{
 		$data = [];
 
-		foreach (['enabled', 'access_mode', 'extra_abilities'] as $key) {
+		foreach (['enabled', 'access_mode', 'extra_abilities', 'tool_mode', 'disabled_integrations'] as $key) {
 			if ($request->has_param($key)) {
 				$data[$key] = $request->get_param($key);
 			}

@@ -189,10 +189,19 @@ final class McpAbilityPolicyService
 
 		$categories = $this->ownCategories();
 		$extra      = array_flip($this->settings->getExtraAbilities());
+		$disabled   = array_flip($this->settings->getDisabledIntegrations());
 
-		return array_values(array_filter(wp_get_abilities(), static function ($ability) use ($categories, $extra): bool {
+		return array_values(array_filter(wp_get_abilities(), static function ($ability) use ($categories, $extra, $disabled): bool {
 			if (! $ability instanceof WP_Ability || AbilityResolver::ACTION_POLICY_FORBIDDEN === AbilityResolver::actionPolicy($ability)) {
 				return false;
+			}
+
+			// A known plugin's tools (its own abilities and AgentMod's for it)
+			// come as a group, on unless the administrator turned it off.
+			$integration = McpIntegrationRegistry::of($ability->get_name());
+
+			if ('' !== $integration) {
+				return ! isset($disabled[$integration]) && AbilityResolver::isSelectable($ability);
 			}
 
 			if (in_array($ability->get_category(), $categories, true)) {
@@ -227,6 +236,7 @@ final class McpAbilityPolicyService
 				|| in_array($ability->get_category(), $categories, true)
 				|| ! AbilityResolver::isSelectable($ability)
 				|| AbilityResolver::ACTION_POLICY_FORBIDDEN === AbilityResolver::actionPolicy($ability)
+				|| '' !== McpIntegrationRegistry::of($ability->get_name())
 			) {
 				continue;
 			}
@@ -244,6 +254,80 @@ final class McpAbilityPolicyService
 		usort($items, static function (array $a, array $b): int {
 			return strcmp($a['name'], $b['name']);
 		});
+
+		return $items;
+	}
+
+	/**
+	 * The tools the MCP server lists: every exposed tool, or in tool search
+	 * mode only the search and run tools (the run tool for writes is left out
+	 * in read-only mode).
+	 *
+	 * @return string[]
+	 * @since 1.4.1
+	 */
+	public function serverToolNames(): array
+	{
+		if (McpSettingsService::TOOLS_SEARCH !== $this->settings->getToolMode()) {
+			return $this->toolNames();
+		}
+
+		$names = [McpToolSearchService::SEARCH, McpToolSearchService::RUN_READ];
+
+		if (McpSettingsService::MODE_READONLY !== $this->settings->getAccessMode()) {
+			$names[] = McpToolSearchService::RUN_WRITE;
+		}
+
+		return $names;
+	}
+
+	/**
+	 * Plugin integrations whose plugin is active, for the MCP settings page:
+	 * whether each is on and how many of its tools the current mode exposes.
+	 *
+	 * @return array<int, array{id: string, label: string, enabled: bool, tools: int, total: int}>
+	 * @since 1.4.1
+	 */
+	public function describeIntegrations(): array
+	{
+		if (! function_exists('wp_get_abilities')) {
+			return [];
+		}
+
+		$mode     = $this->settings->getAccessMode();
+		$disabled = $this->settings->getDisabledIntegrations();
+		$counts   = [];
+
+		foreach (wp_get_abilities() as $ability) {
+			if (! $ability instanceof WP_Ability || ! AbilityResolver::isSelectable($ability) || AbilityResolver::ACTION_POLICY_FORBIDDEN === AbilityResolver::actionPolicy($ability)) {
+				continue;
+			}
+
+			$id = McpIntegrationRegistry::of($ability->get_name());
+
+			if ('' === $id) {
+				continue;
+			}
+
+			$counts[$id]['total'] = ($counts[$id]['total'] ?? 0) + 1;
+			$counts[$id]['tools'] = ($counts[$id]['tools'] ?? 0) + ($this->allowedInMode($ability, $mode) ? 1 : 0);
+		}
+
+		$items = [];
+
+		foreach (McpIntegrationRegistry::all() as $id => $integration) {
+			if (! McpIntegrationRegistry::isActive((string) $id)) {
+				continue;
+			}
+
+			$items[] = [
+				'id'      => (string) $id,
+				'label'   => (string) $integration['label'],
+				'enabled' => ! in_array((string) $id, $disabled, true),
+				'tools'   => (int) ($counts[$id]['tools'] ?? 0),
+				'total'   => (int) ($counts[$id]['total'] ?? 0),
+			];
+		}
 
 		return $items;
 	}
@@ -305,7 +389,19 @@ final class McpAbilityPolicyService
 		 *
 		 * @param string[] $names Ability names.
 		 */
-		return (array) apply_filters('agent_mod_mcp_drafts_abilities', array_keys(self::DRAFTS_ABILITIES));
+		return (array) apply_filters('agent_mod_mcp_drafts_abilities', array_keys($this->draftsChecks()));
+	}
+
+	/**
+	 * Drafts-mode writes with their checks: AgentMod's own and those of the
+	 * plugin integrations.
+	 *
+	 * @return array<string, string[]>
+	 * @since 1.4.1
+	 */
+	private function draftsChecks(): array
+	{
+		return self::DRAFTS_ABILITIES + McpIntegrationRegistry::draftsAbilities();
 	}
 
 	/**
@@ -335,7 +431,7 @@ final class McpAbilityPolicyService
 			$args['meta']['annotations']['open_world'] = true;
 		}
 
-		if (! empty(self::DRAFTS_ABILITIES[$name]) && isset($args['execute_callback']) && is_callable($args['execute_callback'])) {
+		if (! empty($this->draftsChecks()[$name]) && isset($args['execute_callback']) && is_callable($args['execute_callback'])) {
 			$inner = $args['execute_callback'];
 
 			$args['execute_callback'] = function ($input = null) use ($inner, $name) {
@@ -368,7 +464,7 @@ final class McpAbilityPolicyService
 		}
 
 		$input  = is_array($input) ? $input : [];
-		$checks = self::DRAFTS_ABILITIES[$name] ?? [];
+		$checks = $this->draftsChecks()[$name] ?? [];
 
 		if (in_array('status', $checks, true) && ! empty($input['post_status']) && ! in_array(sanitize_key((string) $input['post_status']), self::DRAFT_STATUSES, true)) {
 			return __('AgentMod MCP is in drafts-only mode: content can only be saved as "draft" or "pending". A site administrator can change this under AgentMod > MCP Server.', 'agent-mod');
@@ -376,7 +472,24 @@ final class McpAbilityPolicyService
 
 		$postId = 0;
 
-		if (in_array('post', $checks, true)) {
+		foreach ($checks as $check) {
+			// "post:<key>": the post ID is in <key> and must be given.
+			if (0 === strpos($check, 'post:')) {
+				$postId = absint($input[substr($check, 5)] ?? 0);
+
+				if (! $postId) {
+					return sprintf(
+						/* translators: %s: input field name. */
+						__('AgentMod MCP is in drafts-only mode: give the draft by its ID in "%s".', 'agent-mod'),
+						substr($check, 5)
+					);
+				}
+			}
+		}
+
+		if ($postId) {
+			// Set by a "post:<key>" check.
+		} elseif (in_array('post', $checks, true)) {
 			$postId = absint($input['post_id'] ?? 0);
 		} elseif (in_array('revision', $checks, true)) {
 			$revision = get_post(absint($input['revision_id'] ?? 0));

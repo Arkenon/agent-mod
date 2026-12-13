@@ -22,6 +22,7 @@ use AgentMod\Services\LibraryService;
 use AgentMod\Services\Mcp\McpAbilityPolicyService;
 use AgentMod\Services\Mcp\McpBootstrap;
 use AgentMod\Services\Mcp\McpServerService;
+use AgentMod\Services\Mcp\McpToolSearchService;
 use AgentMod\Services\NavigationAbilityService;
 use AgentMod\Services\SettingsService;
 use AgentMod\Services\SiteManagementAbilityService;
@@ -32,6 +33,10 @@ use AgentMod\Services\ClassicMenuAbilityService;
 use AgentMod\Services\CommentAbilityService;
 use AgentMod\Services\MediaAbilityService;
 use AgentMod\Services\MetaAbilityService;
+use AgentMod\Services\AcfAbilityService;
+use AgentMod\Services\RedirectionAbilityService;
+use AgentMod\Services\ContactFormAbilityService;
+use AgentMod\Services\WooCommerceAbilityService;
 use AgentMod\Services\PostLifecycleAbilityService;
 use AgentMod\Services\SiteHealthAbilityService;
 use AgentMod\Services\WidgetAbilityService;
@@ -60,6 +65,10 @@ final class App
 		AppearanceAbilityService::class,
 		SiteHealthAbilityService::class,
 		MetaAbilityService::class,
+		AcfAbilityService::class,
+		RedirectionAbilityService::class,
+		ContactFormAbilityService::class,
+		WooCommerceAbilityService::class,
 		AskUserAbilityService::class,
 		FindAbilitiesAbilityService::class,
 		AgentsApiBridgeService::class,
@@ -68,6 +77,7 @@ final class App
 		McpAbilityPolicyService::class,
 		McpBootstrap::class,
 		McpServerService::class,
+		McpToolSearchService::class,
 	];
 
 	/**

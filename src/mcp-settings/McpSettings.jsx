@@ -98,6 +98,68 @@ function ToolList( { tools } ) {
 	);
 }
 
+function Integrations( { items, mode, disabled, onToggle } ) {
+	if ( ! items.length ) {
+		return null;
+	}
+
+	return (
+		<div className="agent-mod-mcp__integrations">
+			<h3>{ __( 'Plugin integrations', 'agent-mod' ) }</h3>
+			<p className="agent-mod-mcp__hint">
+				{ __( 'Tools for the plugins on this site: their own tools and AgentMod\'s tools for them. Turn a plugin off to keep AI apps away from it.', 'agent-mod' ) }
+			</p>
+			<ul className="agent-mod-mcp__tools">
+				{ items.map( ( item ) => (
+					<li key={ item.id }>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ item.label }
+							checked={ item.enabled }
+							disabled={ disabled }
+							help={
+								item.total
+									? sprintf(
+											/* translators: 1: tools available in the current access mode, 2: all tools of the plugin */
+											__( '%1$d of %2$d tools available in this mode', 'agent-mod' ),
+											item.tools,
+											item.total
+									  )
+									: __( 'No tools from this plugin yet', 'agent-mod' )
+							}
+							onChange={ ( on ) => onToggle( item.id, on ) }
+						/>
+					</li>
+				) ) }
+			</ul>
+			{ 'full' !== mode && (
+				<p className="agent-mod-mcp__hint">
+					{ __( 'Tools that change data are only available in Full access, except the few that are safe on drafts.', 'agent-mod' ) }
+				</p>
+			) }
+		</div>
+	);
+}
+
+function ToolMode( { value, count, disabled, onChange } ) {
+	return (
+		<div className="agent-mod-mcp__tool-mode">
+			<ToggleControl
+				__nextHasNoMarginBottom
+				label={ __( 'Tool search mode', 'agent-mod' ) }
+				checked={ 'search' === value }
+				disabled={ disabled }
+				help={ sprintf(
+					/* translators: %d: number of tools */
+					__( 'AI apps see three tools (search tools, run a read-only tool, run a tool) instead of all %d, and find the rest by searching. Use it when an app limits the number of tools (Cursor shows about 40) or slows down with many tools. The access mode applies the same way.', 'agent-mod' ),
+					count
+				) }
+				onChange={ ( on ) => onChange( on ? 'search' : 'all' ) }
+			/>
+		</div>
+	);
+}
+
 function ExtraTools( { candidates, selected, mode, disabled, onChange } ) {
 	if ( ! candidates.length ) {
 		return null;
@@ -113,9 +175,9 @@ function ExtraTools( { candidates, selected, mode, disabled, onChange } ) {
 
 	return (
 		<div className="agent-mod-mcp__extra">
-			<h3>{ __( 'Tools from other plugins', 'agent-mod' ) }</h3>
+			<h3>{ __( 'More tools from other plugins', 'agent-mod' ) }</h3>
 			<p className="agent-mod-mcp__hint">
-				{ __( 'Other plugins on this site (WooCommerce and others) register their own abilities. Choose which ones AI apps may use. The access mode still applies: tools that change data are only available in Full access.', 'agent-mod' ) }
+				{ __( 'Other plugins on this site register their own abilities. Choose which ones AI apps may use. The access mode still applies: tools that change data are only available in Full access.', 'agent-mod' ) }
 			</p>
 			{ Object.keys( groups ).map( ( category ) => (
 				<details key={ category } open={ groups[ category ].some( ( t ) => t.selected ) }>
@@ -292,6 +354,21 @@ export default function McpSettings() {
 				<CardHeader><h2>{ __( 'Tools', 'agent-mod' ) }</h2></CardHeader>
 				<CardBody>
 					<ToolList tools={ state.tools } />
+					<ToolMode
+						value={ settings.tool_mode }
+						count={ state.tools.filter( ( t ) => t.exposed ).length }
+						disabled={ saving }
+						onChange={ ( tool_mode ) => save( { tool_mode } ) }
+					/>
+					<Integrations
+						items={ state.integrations || [] }
+						mode={ settings.access_mode }
+						disabled={ saving }
+						onToggle={ ( id, on ) => {
+							const current = settings.disabled_integrations || [];
+							save( { disabled_integrations: on ? current.filter( ( x ) => x !== id ) : [ ...current, id ] } );
+						} }
+					/>
 					<ExtraTools
 						candidates={ state.extraTools || [] }
 						selected={ settings.extra_abilities || [] }

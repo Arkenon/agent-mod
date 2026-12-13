@@ -164,6 +164,22 @@ class AbilityRegistrarService
 				'description' => __('Abilities provided by the AgentMod plugin for AI agents.', 'agent-mod'),
 			]
 		);
+
+		wp_register_ability_category(
+			Constants::INTEGRATIONS_ABILITY_CATEGORY,
+			[
+				'label'       => __('AgentMod — Plugin Integrations', 'agent-mod'),
+				'description' => __('AgentMod tools for other plugins: Advanced Custom Fields, Redirection, Contact Form 7 and Flamingo.', 'agent-mod'),
+			]
+		);
+
+		wp_register_ability_category(
+			Constants::WOOCOMMERCE_ABILITY_CATEGORY,
+			[
+				'label'       => __('AgentMod — WooCommerce', 'agent-mod'),
+				'description' => __('AgentMod tools for WooCommerce stores: customers, coupons, variations, product categories and attributes, stock, refunds, sales reports, shipping and taxes.', 'agent-mod'),
+			]
+		);
 	}
 
 	/**
