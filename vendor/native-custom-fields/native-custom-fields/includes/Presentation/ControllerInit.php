@@ -19,6 +19,7 @@ use NativeCustomFields\Presentation\Admin\Controllers\BlockBindingsController;
 use NativeCustomFields\Presentation\Admin\Controllers\ImportExportController;
 use NativeCustomFields\Presentation\Admin\Controllers\OptionsController;
 use NativeCustomFields\Presentation\Admin\Controllers\PostMetaController;
+use NativeCustomFields\Presentation\Admin\Controllers\RewriteRulesController;
 use NativeCustomFields\Presentation\Admin\Controllers\TermMetaController;
 use NativeCustomFields\Presentation\Admin\Controllers\UserMetaController;
 
@@ -34,6 +35,7 @@ final class ControllerInit {
 		OptionsController::class,
 		PostMetaController::class,
 		TermMetaController::class,
+		RewriteRulesController::class,
 		UserMetaController::class,
 		ImportExportController::class,
 		AbilityController::class,

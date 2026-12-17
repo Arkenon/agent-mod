@@ -12,7 +12,7 @@
  *
  * @package AgentMod
  * @subpackage Services
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services;
@@ -28,7 +28,7 @@ class AcfAbilityService
 	 * Ability category slug.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const CATEGORY = Constants::INTEGRATIONS_ABILITY_CATEGORY;
 
@@ -36,7 +36,7 @@ class AcfAbilityService
 	 * Object types whose fields can be read and written.
 	 *
 	 * @var string[]
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const OBJECT_TYPES = ['post', 'term', 'user', 'options'];
 
@@ -44,14 +44,14 @@ class AcfAbilityService
 	 * ACF field types whose value is a list or a map, sent as JSON text.
 	 *
 	 * @var string[]
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const STRUCTURED_TYPES = ['repeater', 'group', 'flexible_content', 'gallery', 'checkbox', 'relationship', 'post_object', 'page_link', 'taxonomy', 'user', 'select', 'google_map', 'link'];
 
 	/**
 	 * Constructor. Binds the abilities API hook.
 	 *
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function __construct()
 	{
@@ -62,7 +62,7 @@ class AcfAbilityService
 	 * Whether ACF is active.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function isAvailable(): bool
 	{
@@ -73,7 +73,7 @@ class AcfAbilityService
 	 * Registers the ACF abilities.
 	 *
 	 * @return void
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function registerAbilities(): void
 	{
@@ -131,7 +131,7 @@ class AcfAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function canEdit($input = null): bool
 	{
@@ -157,7 +157,7 @@ class AcfAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeGet($input = null): array
 	{
@@ -189,7 +189,7 @@ class AcfAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeUpdate($input = null): array
 	{
@@ -260,7 +260,7 @@ class AcfAbilityService
 	 * @param array<string, mixed> $input Ability input.
 	 *
 	 * @return array{type: string, id: int, acf_id: int|string, screen: array<string, mixed>}|string Error message on failure.
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function resolveTarget(array $input)
 	{
@@ -314,7 +314,7 @@ class AcfAbilityService
 	 * @param array<string, mixed> $target Resolved target.
 	 *
 	 * @return array<int, array<string, mixed>>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function fieldsFor(array $target): array
 	{
@@ -345,7 +345,7 @@ class AcfAbilityService
 	 * @param int|string           $acfId  ACF post ID.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function describeField(array $field, $acfId): array
 	{
@@ -382,7 +382,7 @@ class AcfAbilityService
 	 * @param mixed                $raw   Sent value.
 	 *
 	 * @return mixed The value, or "error:<message>" when it cannot be used.
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function parseValue(array $field, $raw)
 	{

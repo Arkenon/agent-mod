@@ -11,7 +11,7 @@
  *
  * @package AgentMod
  * @subpackage Services
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services;
@@ -27,7 +27,7 @@ class ContactFormAbilityService
 	 * Contact Form 7 REST namespace.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const API = '/contact-form-7/v1/contact-forms';
 
@@ -35,7 +35,7 @@ class ContactFormAbilityService
 	 * Mail settings the tools expose, keyed by input name.
 	 *
 	 * @var array<string, string>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const MAIL_FIELDS = [
 		'mail_recipient' => 'recipient',
@@ -48,7 +48,7 @@ class ContactFormAbilityService
 	/**
 	 * Constructor. Binds the abilities API hook.
 	 *
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function __construct()
 	{
@@ -59,7 +59,7 @@ class ContactFormAbilityService
 	 * Whether Contact Form 7 is active.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function isAvailable(): bool
 	{
@@ -70,7 +70,7 @@ class ContactFormAbilityService
 	 * Whether Flamingo is active.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function hasFlamingo(): bool
 	{
@@ -81,7 +81,7 @@ class ContactFormAbilityService
 	 * Registers the Contact Form 7 abilities.
 	 *
 	 * @return void
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function registerAbilities(): void
 	{
@@ -188,7 +188,7 @@ class ContactFormAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeList($input = null): array
 	{
@@ -221,7 +221,7 @@ class ContactFormAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeGet($input = null): array
 	{
@@ -241,7 +241,7 @@ class ContactFormAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeCreate($input = null): array
 	{
@@ -265,7 +265,7 @@ class ContactFormAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeUpdate($input = null): array
 	{
@@ -297,7 +297,7 @@ class ContactFormAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeDelete($input = null): array
 	{
@@ -317,7 +317,7 @@ class ContactFormAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeMessages($input = null): array
 	{
@@ -379,7 +379,7 @@ class ContactFormAbilityService
 	 * @param array<string, mixed> $base  Current or default form, mail and additional settings.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function params(array $input, array $base): array
 	{
@@ -411,7 +411,7 @@ class ContactFormAbilityService
 	 * @param array<string, mixed> $data Contact Form 7 REST response.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function describe(array $data): array
 	{
@@ -443,7 +443,7 @@ class ContactFormAbilityService
 	 * @param mixed $prop Property value.
 	 *
 	 * @return string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function content($prop): string
 	{
@@ -456,7 +456,7 @@ class ContactFormAbilityService
 	 * @param int $id Form ID.
 	 *
 	 * @return string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function shortcode(int $id): string
 	{
@@ -471,7 +471,7 @@ class ContactFormAbilityService
 	 * @param int $formId Form ID.
 	 *
 	 * @return string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function channelOf(int $formId): string
 	{

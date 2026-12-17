@@ -12,7 +12,7 @@
  *
  * @package AgentMod
  * @subpackage Services\Mcp
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services\Mcp;
@@ -36,7 +36,7 @@ final class McpIntegrationRegistry
 	 *              call when it is missing).
 	 *
 	 * @return array<string, array{label: string, detect: callable, prefixes: string[], drafts: array<string, string[]>}>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function all(): array
 	{
@@ -163,7 +163,7 @@ final class McpIntegrationRegistry
 		 * Filters the plugin integrations of AgentMod's MCP server. Add an
 		 * entry to group a plugin's abilities on the MCP Server page.
 		 *
-		 * @since x.x.x
+		 * @since 1.4.1
 		 *
 		 * @param array<string, array<string, mixed>> $integrations See McpIntegrationRegistry::all().
 		 */
@@ -183,7 +183,7 @@ final class McpIntegrationRegistry
 	 * @param string $name Ability name.
 	 *
 	 * @return string Integration ID, or '' when it belongs to none.
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function of(string $name): string
 	{
@@ -204,7 +204,7 @@ final class McpIntegrationRegistry
 	 * @param string $id Integration ID.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function isActive(string $id): bool
 	{
@@ -217,7 +217,7 @@ final class McpIntegrationRegistry
 	 * Drafts-mode writes of all integrations, with their checks.
 	 *
 	 * @return array<string, string[]>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function draftsAbilities(): array
 	{
@@ -239,7 +239,7 @@ final class McpIntegrationRegistry
 	 * @param string $prefix Prefix.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private static function matches(string $name, string $prefix): bool
 	{

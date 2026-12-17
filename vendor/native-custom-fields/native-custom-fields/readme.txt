@@ -4,7 +4,7 @@ Tags: custom fields, fields, meta, repeater, ncf
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,9 @@ Yes. The free version has Repeater and Group fields. These are custom components
 
 
 == Changelog ==
+
+= 1.4.9 =
+* Fixed: The rewrite rules were flushed on every request, so WordPress rebuilt them and wrote them to the database on each page load. They are now flushed only when the configuration of a post type or taxonomy changes (builder, import, abilities or the `native_custom_fields_post_types` filter), and once after the plugin is activated. Deactivating the plugin now removes the rewrite rules of its post types and taxonomies.
 
 = 1.4.8 =
 * Fixed: On WordPress 7.2 the fields of post meta boxes were not rendered and the console showed "Error initializing fields". WordPress 7.2 rewrote `wp_kses()` on the HTML API, which does not keep the attribute order, and the field wrapper template was filtered before its values were filled in, so the values went into the wrong attributes. The post, term and user meta wrappers now escape each value first and build the markup with it.

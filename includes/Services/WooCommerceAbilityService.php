@@ -17,7 +17,7 @@
  *
  * @package AgentMod
  * @subpackage Services
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services;
@@ -33,7 +33,7 @@ class WooCommerceAbilityService
 	 * WooCommerce REST namespace.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const API = '/wc/v3';
 
@@ -41,14 +41,14 @@ class WooCommerceAbilityService
 	 * Items per page for list tools.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const PER_PAGE = 20;
 
 	/**
 	 * Constructor. Binds the abilities API hook.
 	 *
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function __construct()
 	{
@@ -59,7 +59,7 @@ class WooCommerceAbilityService
 	 * Whether WooCommerce is active.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function isAvailable(): bool
 	{
@@ -70,7 +70,7 @@ class WooCommerceAbilityService
 	 * Registers the WooCommerce abilities.
 	 *
 	 * @return void
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function registerAbilities(): void
 	{
@@ -114,7 +114,7 @@ class WooCommerceAbilityService
 	 * @param array<string, mixed> $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function run(array $def, array $input): array
 	{
@@ -196,7 +196,7 @@ class WooCommerceAbilityService
 	 * @param string[]             $fields Field names.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function pick(array $item, array $fields): array
 	{
@@ -209,7 +209,7 @@ class WooCommerceAbilityService
 	 * @param mixed $data Response data.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function isList($data): bool
 	{
@@ -225,7 +225,7 @@ class WooCommerceAbilityService
 	 * after (response → data), message.
 	 *
 	 * @return array<string, array<string, mixed>>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function definitions(): array
 	{
@@ -677,7 +677,7 @@ class WooCommerceAbilityService
 	 * @param array<string, mixed> $input Ability input.
 	 *
 	 * @return array<string, mixed>|string Batch body, or an error message.
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function prepareStock(array $input)
 	{
@@ -715,7 +715,7 @@ class WooCommerceAbilityService
 	 * @param array<string, mixed> $input Batch body from prepareStock().
 	 *
 	 * @return array<int, array<string, mixed>>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function afterStock($data, array $input): array
 	{

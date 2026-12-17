@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Description: A WordPress plugin for creating custom fields using Gutenberg components
  * Requires at least: 7.0
  * Requires PHP: 7.4
- * Version: 1.4.8
+ * Version: 1.4.9
  * Author: Kadim Gültekin
  * Author URI: https://profiles.wordpress.org/arkenon/
  * Text Domain: native-custom-fields
@@ -20,6 +20,7 @@ declare(strict_types=1);
 defined('ABSPATH') || exit;
 
 use NativeCustomFields\App;
+use NativeCustomFields\Common\DI;
 use NativeCustomFields\Services\ActivationService;
 use NativeCustomFields\Services\DeactivationService;
 
@@ -41,7 +42,7 @@ if (!defined('NATIVE_CUSTOM_FIELDS_INCLUDES_PATH')) {
 if (!function_exists('nativeCustomFieldsInitActivation')) {
     function nativeCustomFieldsInitActivation()
     {
-        $activation_service = new ActivationService();
+        $activation_service = DI::container()->get(ActivationService::class);
         $activation_service->activate();
     }
 
@@ -52,7 +53,7 @@ if (!function_exists('nativeCustomFieldsInitActivation')) {
 if (!function_exists('nativeCustomFieldsInitDeactivation')) {
     function nativeCustomFieldsInitDeactivation()
     {
-        $deactivation_service = new DeactivationService();
+        $deactivation_service = DI::container()->get(DeactivationService::class);
         $deactivation_service->deactivate();
     }
 

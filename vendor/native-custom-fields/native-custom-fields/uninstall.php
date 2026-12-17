@@ -22,3 +22,6 @@ if ( __FILE__ != WP_UNINSTALL_PLUGIN ) {
 if ( ! current_user_can( 'activate_plugins' ) ) {
 	return;
 }
+
+// Remove the rewrite rules signature (internal state, rebuilt on the next activation).
+delete_option( 'native_custom_fields_rewrite_rules_signature' );

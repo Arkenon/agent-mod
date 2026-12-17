@@ -4,7 +4,7 @@ Tags: ai, mcp, chatbot, claude, ai agent
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ AgentMod is built on the WordPress Abilities API and AI Client. Its MCP server i
 7. The AgentMod dashboard.
 
 == Changelog ==
+= 1.4.2 =
+* Updated: Bundled Native Custom Fields library to 1.4.9. Rewrite rules are no longer rebuilt and saved to the database on every page load, only when a post type or taxonomy changes.
+
 = 1.4.1 =
 * New: Plugin integrations over MCP. While these plugins are active, AI apps get their tools automatically, each group can be turned off on the MCP Server page: Native Custom Fields, WooCommerce, Yoast SEO, Rank Math, All in One SEO, SEOPress, Advanced Custom Fields, Elementor, Fluent Forms, WPForms, Contact Form 7 and Redirection.
 * New: 23 WooCommerce tools: customers, coupons, product variations, product categories and attributes, stock updates for many products at once, refunds, sales reports and best sellers, store totals, shipping zones and tax rates.

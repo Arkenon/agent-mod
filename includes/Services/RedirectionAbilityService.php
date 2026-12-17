@@ -10,7 +10,7 @@
  *
  * @package AgentMod
  * @subpackage Services
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services;
@@ -26,7 +26,7 @@ class RedirectionAbilityService
 	 * Redirection REST namespace.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const API = '/redirection/v1';
 
@@ -34,14 +34,14 @@ class RedirectionAbilityService
 	 * Allowed HTTP codes for a redirect.
 	 *
 	 * @var int[]
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const CODES = [301, 302, 303, 304, 307, 308, 404, 410];
 
 	/**
 	 * Constructor. Binds the abilities API hook.
 	 *
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function __construct()
 	{
@@ -52,7 +52,7 @@ class RedirectionAbilityService
 	 * Whether the Redirection plugin is active.
 	 *
 	 * @return bool
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function isAvailable(): bool
 	{
@@ -63,7 +63,7 @@ class RedirectionAbilityService
 	 * Registers the Redirection abilities.
 	 *
 	 * @return void
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function registerAbilities(): void
 	{
@@ -154,7 +154,7 @@ class RedirectionAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeList($input = null): array
 	{
@@ -193,7 +193,7 @@ class RedirectionAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeCreate($input = null): array
 	{
@@ -227,7 +227,7 @@ class RedirectionAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeUpdate($input = null): array
 	{
@@ -287,7 +287,7 @@ class RedirectionAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeDelete($input = null): array
 	{
@@ -331,7 +331,7 @@ class RedirectionAbilityService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function execute404($input = null): array
 	{
@@ -386,7 +386,7 @@ class RedirectionAbilityService
 	 * @param bool                 $create Whether a new redirect is created.
 	 *
 	 * @return array<string, mixed>|string Parameters, or an error message.
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function params(array $input, bool $create)
 	{
@@ -436,7 +436,7 @@ class RedirectionAbilityService
 	 * Redirect groups.
 	 *
 	 * @return array<int, array{id: int, name: string}>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function groups(): array
 	{
@@ -459,7 +459,7 @@ class RedirectionAbilityService
 	 * @param array<string, mixed> $item Redirection's redirect JSON.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function summarize($item): array
 	{

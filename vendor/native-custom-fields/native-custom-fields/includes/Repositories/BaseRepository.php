@@ -63,6 +63,35 @@ class BaseRepository
 	}
 
 	/**
+	 * Get an option value
+	 *
+	 * @param string $option_name Option name
+	 * @param mixed $default_value Value returned when the option does not exist
+	 *
+	 * @return mixed
+	 * @since 1.4.9
+	 */
+	public function getOption(string $option_name, $default_value = false)
+	{
+		return get_option($option_name, $default_value);
+	}
+
+	/**
+	 * Add or update an option
+	 *
+	 * @param string $option_name Option name
+	 * @param mixed $value Option value
+	 * @param bool $autoload Whether to load the option on every request
+	 *
+	 * @return bool
+	 * @since 1.4.9
+	 */
+	public function updateOption(string $option_name, $value, bool $autoload = true): bool
+	{
+		return update_option($option_name, $value, $autoload);
+	}
+
+	/**
 	 * Delete an option
 	 *
 	 * @param string $option_name Option name

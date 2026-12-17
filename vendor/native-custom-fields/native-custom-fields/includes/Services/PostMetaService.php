@@ -104,8 +104,7 @@ class PostMetaService implements BaseMetaServiceInterface, PostMetaServiceInterf
 			}
 		}
 
-		// Flush rewrite rules
-		flush_rewrite_rules(false);
+		// Rewrite rules are flushed by RewriteRulesService only when the configuration changes.
 	}
 
 	/**

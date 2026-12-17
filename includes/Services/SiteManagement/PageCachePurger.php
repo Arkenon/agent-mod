@@ -4,7 +4,7 @@
  *
  * @package AgentMod
  * @subpackage Services\SiteManagement
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services\SiteManagement;
@@ -22,7 +22,7 @@ use Throwable;
  *
  * @package AgentMod
  * @subpackage Services\SiteManagement
- * @since x.x.x
+ * @since 1.4.1
  */
 final class PageCachePurger
 {
@@ -30,7 +30,7 @@ final class PageCachePurger
 	 * Names of the active caching plugins AgentMod can purge.
 	 *
 	 * @return string[]
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function detected(): array
 	{
@@ -49,7 +49,7 @@ final class PageCachePurger
 	 * Purges every detected page cache.
 	 *
 	 * @return array{purged: string[], failed: array<string, string>}
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public static function purgeAll(): array
 	{
@@ -76,7 +76,7 @@ final class PageCachePurger
 	 * Supported plugins: detection and purge callbacks.
 	 *
 	 * @return array<string, array{detect: callable, purge: callable}>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private static function purgers(): array
 	{
@@ -161,7 +161,7 @@ final class PageCachePurger
 		/**
 		 * Filters the page cache purgers used by agent-mod/flush-caches.
 		 *
-		 * @since x.x.x
+		 * @since 1.4.1
 		 *
 		 * @param array<string, array{detect: callable, purge: callable}> $purgers Keyed by plugin name.
 		 */

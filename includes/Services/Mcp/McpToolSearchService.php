@@ -15,7 +15,7 @@
  *
  * @package AgentMod
  * @subpackage Services\Mcp
- * @since x.x.x
+ * @since 1.4.1
  */
 
 namespace AgentMod\Services\Mcp;
@@ -34,7 +34,7 @@ class McpToolSearchService
 	 * Search tool name.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public const SEARCH = 'agent-mod/mcp-search-tools';
 
@@ -42,7 +42,7 @@ class McpToolSearchService
 	 * Read-only run tool name.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public const RUN_READ = 'agent-mod/mcp-run-read-tool';
 
@@ -50,7 +50,7 @@ class McpToolSearchService
 	 * Write run tool name.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public const RUN_WRITE = 'agent-mod/mcp-run-tool';
 
@@ -58,7 +58,7 @@ class McpToolSearchService
 	 * Most search results.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private const LIMIT = 10;
 
@@ -66,7 +66,7 @@ class McpToolSearchService
 	 * Access policy.
 	 *
 	 * @var McpAbilityPolicyService
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private McpAbilityPolicyService $policy;
 
@@ -75,7 +75,7 @@ class McpToolSearchService
 	 *
 	 * @param McpAbilityPolicyService $policy Access policy.
 	 *
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function __construct(McpAbilityPolicyService $policy)
 	{
@@ -88,7 +88,7 @@ class McpToolSearchService
 	 * Registers the search and run tools.
 	 *
 	 * @return void
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function registerAbilities(): void
 	{
@@ -164,7 +164,7 @@ class McpToolSearchService
 	 * @param mixed $input Ability input.
 	 *
 	 * @return array<string, mixed>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	public function executeSearch($input = null): array
 	{
@@ -200,7 +200,7 @@ class McpToolSearchService
 	 * @param bool                 $readonly Whether this is the read-only run tool.
 	 *
 	 * @return mixed The tool's result, or an error result.
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function run(array $input, bool $readonly)
 	{
@@ -237,7 +237,7 @@ class McpToolSearchService
 	 * The tools the current access mode exposes, keyed by name.
 	 *
 	 * @return array<string, WP_Ability>
-	 * @since x.x.x
+	 * @since 1.4.1
 	 */
 	private function exposed(): array
 	{
